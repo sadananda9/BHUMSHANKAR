@@ -1,0 +1,27 @@
+{
+  "name": "bhumshankar-pahadi-organik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Storefront and order desk for Bhumshankar Pahadi Organik — static site plus one edge worker.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.local.jsonc",
+    "test": "node scripts/test-api.mjs",
+    "build:catalogue": "node scripts/build-catalogue.mjs",
+    "build:images": "node scripts/build-images.mjs",
+    "build:assets": "node scripts/build-assets.mjs",
+    "build": "npm run build:catalogue && npm run build:images && npm run build:assets"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "sharp": true,
+    "workerd": true,
+    "esbuild": true
+  }
+}
